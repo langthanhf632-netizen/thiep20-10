@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng 20/10 – Tiến Thành Gửi mẹ Hòa</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: url('a31038fc-1f51-412d-9af4-2a24f5c30841.png') no-repeat center top;
+    background-size: contain;
+    background-color: #ffe6ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -10px;
+    color: pink;
+    animation: float 5s linear infinite;
+    opacity: 0.8;
+    font-size: 20px;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  /* PHONG BÌ */
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ffb6c1;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 1s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+
+  .flap {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background: #ff8fa3;
+    top: 0;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 1s;
+    transform-origin: top;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(-180deg);
+  }
+
+  .message {
+    position: absolute;
+    bottom: -220px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fffafc;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    overflow-y: auto;
+    transition: bottom 1.2s;
+  }
+
+  .envelope.open .message {
+    bottom: 0;
+  }
+
+  h2 {
+    text-align: center;
+    color: #d6336c;
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="message">
+    <h2>Gửi mẹ Hòa yêu dấu 💌</h2>
+    <p>Nhân ngày Phụ nữ Việt Nam 20/10, con muốn gửi đến mẹ những lời chúc ngọt ngào và chân thành nhất.</p>
+    <p>Cảm ơn mẹ vì đã luôn ở bên, yêu thương và chăm sóc con từng chút một. Dù có bao nhiêu năm trôi qua, con vẫn luôn thấy mình thật nhỏ bé khi đứng trước tình yêu bao la mà mẹ dành cho.</p>
+    <p>Mẹ không chỉ là người sinh thành, mà còn là người bạn, người thầy, là ánh sáng soi đường cho con trong những ngày chông chênh nhất.</p>
+    <p>Con biết rằng, có những lúc mẹ mệt, có những lúc mẹ giấu đi nỗi lo để con được yên lòng. Và chính vì thế, con càng trân trọng hơn tất cả những gì mẹ đã làm, đã hi sinh cho con.</p>
+    <p>Ngày 20/10 này, con chẳng có món quà gì lớn lao, chỉ có tấm lòng nhỏ bé và những lời yêu thương sâu sắc nhất gửi đến mẹ.</p>
+    <p><b>Chúc mẹ Hòa luôn mạnh khỏe, bình an và lúc nào cũng nở nụ cười thật tươi.</b></p>
+    <p>Mong rằng mọi điều tốt đẹp nhất trên đời này sẽ luôn đến với mẹ – người phụ nữ tuyệt vời nhất của con.</p>
+    <p style="text-align:center;">💖 Con thương mẹ rất nhiều! 💖</p>
+  </div>
+</div>
+
+<script>
+  // Hiệu ứng trái tim bay
+  const hearts = ["💗","💓","💖","💘","💝"];
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+  setInterval(createHeart, 400);
+
+  // Mở phong bì
+  const envelope = document.getElementById("envelope");
+
+  envelope.addEventListener("click", () => {
+    envelope.classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>
